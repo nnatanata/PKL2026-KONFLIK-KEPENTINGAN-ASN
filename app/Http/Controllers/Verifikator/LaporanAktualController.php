@@ -10,7 +10,6 @@ class LaporanAktualController extends Controller
 {
     public function index(Request $request)
     {
-        //join tabel pengguna dan pegawai
         $query = DB::table('laporan_aktual as la')
             ->join('pengguna as p', 'la.pengguna_id', '=', 'p.id')
             ->join('pegawai as peg', 'p.pegawai_nip', '=', 'peg.nip')
@@ -33,10 +32,9 @@ class LaporanAktualController extends Controller
             )
             ->whereNull('la.deleted_at');
 
-        //filter search
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('la.judul_aktual', 'like', "%{$search}%")
                   ->orWhere('la.nama_pelaku', 'like', "%{$search}%")
                   ->orWhere('peg.nama', 'like', "%{$search}%")
@@ -45,7 +43,6 @@ class LaporanAktualController extends Controller
             });
         }
 
-        //filter date range
         if ($request->has('date_from') && $request->date_from != '') {
             $query->where('la.tanggal_aktual', '>=', $request->date_from);
         }
@@ -54,17 +51,14 @@ class LaporanAktualController extends Controller
             $query->where('la.tanggal_aktual', '<=', $request->date_to);
         }
 
-        //filter status
         if ($request->has('status') && $request->status != '') {
             $query->where('la.status_aktual', $request->status);
         }
 
-        //sorting
-        $sortBy = $request->get('sort_by', 'la.tanggal_aktual');
+        $sortBy    = $request->get('sort_by', 'la.tanggal_aktual');
         $sortOrder = $request->get('sort_order', 'desc');
         $query->orderBy($sortBy, $sortOrder);
 
-        //pagination
         $laporan = $query->paginate(10)->withQueryString();
 
         return view('verifikator.konflik-aktual.index', compact('laporan'));
@@ -93,7 +87,9 @@ class LaporanAktualController extends Controller
                 'v.tanggal as tanggal_verifikasi',
                 'v.komentar as komentar_verifikasi',
                 'v.rekomendasi as rekomendasi_verifikasi',
-                'v.status_inspektorat as status_inspektorat'
+                'v.status_inspektorat as status_inspektorat',
+                'v.komentar_inspektorat as komentar_inspektorat',
+                'v.rekomendasi_inspektorat as rekomendasi_inspektorat'
             )
             ->where('la.id', $id)
             ->first();
@@ -102,7 +98,6 @@ class LaporanAktualController extends Controller
             abort(404, 'Laporan tidak ditemukan');
         }
 
-        // build history timeline
         $timeline = [];
         if (!empty($laporan->verifikasi_id)) {
             $timeline = DB::table('history')
@@ -111,7 +106,6 @@ class LaporanAktualController extends Controller
                 ->get();
         }
 
-        //filter soft deleted dokumen
         $dokumen = DB::table('dokumen_aktual')
             ->where('laporan_aktual_id', $id)
             ->whereNull('deleted_at')
@@ -133,7 +127,7 @@ class LaporanAktualController extends Controller
                 ->select('la.*', 'v.status_inspektorat')
                 ->where('la.id', $id)
                 ->first();
-            
+
             if (!$laporan) {
                 return redirect()->back()->with('error', 'Laporan tidak ditemukan');
             }
@@ -142,65 +136,66 @@ class LaporanAktualController extends Controller
                 return redirect()->back()->with('error', 'Tidak dapat mengubah verifikasi. Laporan sudah diverifikasi oleh Inspektorat.');
             }
 
-        $verifikasiId = $laporan->verifikasi_id;
-        if ($laporan->verifikasi_id) {
-            DB::table('verifikasi')
-                ->where('id', $laporan->verifikasi_id)
-                ->update([
-                    'status' => $request->status,
-                    'tanggal' => now(),
-                    'updated_at' => now(),
-                    'updated_by' => auth()->user()->username ?? 'system'
-                ]);
             $verifikasiId = $laporan->verifikasi_id;
-        } else {
-            //create new verifikasi and attach to laporan
-            $newId = DB::table('verifikasi')->insertGetId([
-                'level' => 'verifikator',
-                'status' => $request->status,
-                'tanggal' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-                'created_by' => auth()->user()->username ?? 'system',
-                'updated_by' => auth()->user()->username ?? 'system',
-            ]);
-            DB::table('laporan_aktual')
-                ->where('id', $id)
-                ->update(['verifikasi_id' => $newId]);
-            $verifikasiId = $newId;
 
-            // record beginning of verifikator processing
-            DB::table('history')->insert([
-                'verifikasi_id' => $newId,
-                'event' => 'Diproses Verifikator',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
+            if ($laporan->verifikasi_id) {
+                DB::table('verifikasi')
+                    ->where('id', $laporan->verifikasi_id)
+                    ->update([
+                        'status'     => $request->status,
+                        'tanggal'    => now(),
+                        'updated_at' => now(),
+                        'updated_by' => auth()->user()->username ?? 'system',
+                    ]);
+                $verifikasiId = $laporan->verifikasi_id;
+            } else {
+                $newId = DB::table('verifikasi')->insertGetId([
+                    'level'      => 'verifikator',
+                    'status'     => $request->status,
+                    'tanggal'    => now(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                    'created_by' => auth()->user()->username ?? 'system',
+                    'updated_by' => auth()->user()->username ?? 'system',
+                ]);
 
-            //record decision event
+                DB::table('laporan_aktual')
+                    ->where('id', $id)
+                    ->update(['verifikasi_id' => $newId]);
+
+                $verifikasiId = $newId;
+
+                DB::table('history')->insert([
+                    'verifikasi_id' => $newId,
+                    'event'         => 'Diproses Verifikator',
+                    'created_at'    => now(),
+                    'updated_at'    => now(),
+                ]);
+            }
+
             $decisionEvent = $request->status === 'Disetujui' ? 'Diterima Verifikator' : 'Ditolak Verifikator';
             DB::table('history')->insert([
                 'verifikasi_id' => $verifikasiId,
-                'event' => $decisionEvent,
-                'created_at' => now(),
-                'updated_at' => now(),
+                'event'         => $decisionEvent,
+                'created_at'    => now(),
+                'updated_at'    => now(),
             ]);
 
             DB::table('laporan_aktual')
                 ->where('id', $id)
                 ->update([
                     'status_aktual' => $request->status,
-                    'updated_at' => now(),
+                    'updated_at'    => now(),
                 ]);
 
             $statusText = $request->status === 'Disetujui' ? 'disetujui' : 'ditolak';
-            $alertType = $request->status === 'Disetujui' ? 'approved' : 'rejected';
-            
+            $alertType  = $request->status === 'Disetujui' ? 'approved' : 'rejected';
+
             return redirect()
                 ->route('verifikator.konflik-aktual.show', ['id' => $id])
                 ->with('success', "Laporan berhasil {$statusText}")
                 ->with('type', $alertType);
+
         } catch (\Exception $e) {
             return redirect()
                 ->back()
@@ -220,7 +215,7 @@ class LaporanAktualController extends Controller
                 ->select('la.*', 'v.status_inspektorat')
                 ->where('la.id', $id)
                 ->first();
-            
+
             if (!$laporan) {
                 return redirect()->back()->with('error', 'Laporan tidak ditemukan');
             }
@@ -229,50 +224,49 @@ class LaporanAktualController extends Controller
                 return redirect()->back()->with('error', 'Tidak dapat mengubah komentar. Laporan sudah diverifikasi oleh Inspektorat.');
             }
 
-            //update or create komentar in verifikasi
             if ($laporan->verifikasi_id) {
                 DB::table('verifikasi')
                     ->where('id', $laporan->verifikasi_id)
                     ->update([
-                        'komentar' => $request->komentar,
+                        'komentar'   => $request->komentar,
                         'updated_at' => now(),
-                        'updated_by' => auth()->user()->username ?? 'system'
+                        'updated_by' => auth()->user()->username ?? 'system',
                     ]);
 
-                // optional: record comment event
                 DB::table('history')->insert([
                     'verifikasi_id' => $laporan->verifikasi_id,
-                    'event' => 'Komentar Verifikator',
-                    'created_at' => now(),
-                    'updated_at' => now(),
+                    'event'         => 'Komentar Verifikator',
+                    'created_at'    => now(),
+                    'updated_at'    => now(),
                 ]);
             } else {
-                //no verifikasi yet, create one with komentar
                 $newId = DB::table('verifikasi')->insertGetId([
-                    'level' => 'verifikator',
-                    'status' => 'Diproses',
-                    'tanggal' => now(),
-                    'komentar' => $request->komentar,
+                    'level'      => 'verifikator',
+                    'status'     => 'Diproses',
+                    'tanggal'    => now(),
+                    'komentar'   => $request->komentar,
                     'created_at' => now(),
                     'updated_at' => now(),
                     'created_by' => auth()->user()->username ?? 'system',
                     'updated_by' => auth()->user()->username ?? 'system',
                 ]);
-                DB::table('laporan_aktual')->where('id', $id)
+
+                DB::table('laporan_aktual')
+                    ->where('id', $id)
                     ->update(['verifikasi_id' => $newId]);
 
-                // record initial processing event
                 DB::table('history')->insert([
                     'verifikasi_id' => $newId,
-                    'event' => 'Diproses Verifikator',
-                    'created_at' => now(),
-                    'updated_at' => now(),
+                    'event'         => 'Diproses Verifikator',
+                    'created_at'    => now(),
+                    'updated_at'    => now(),
                 ]);
             }
 
             return redirect()
                 ->route('verifikator.konflik-aktual.show', ['id' => $id])
                 ->with('success', 'Komentar berhasil disimpan');
+
         } catch (\Exception $e) {
             return redirect()
                 ->back()
@@ -287,12 +281,13 @@ class LaporanAktualController extends Controller
                 ->where('id', $id)
                 ->update([
                     'deleted_at' => now(),
-                    'deleted_by' => auth()->user()->username ?? 'system'
+                    'deleted_by' => auth()->user()->username ?? 'system',
                 ]);
 
             return redirect()
                 ->route('verifikator.konflik-aktual.index')
                 ->with('success', 'Laporan berhasil dihapus');
+
         } catch (\Exception $e) {
             return redirect()
                 ->route('verifikator.konflik-aktual.index')
