@@ -78,24 +78,31 @@
     <div class="col-md-4">
         <div class="news-card">
             <div class="news-thumb"></div>
-            <h6>Pencegahan Konflik Kepentingan ASN</h6>
-            <small>Update kebijakan terbaru terkait pelaporan konflik kepentingan.</small>
+            <h6>Sosialisasi Sistem SIMAKK ASN Tahun 2026</h6>
+            <div class="tanggal"><i class="bi bi-calendar-event"></i> 08 April 2026</div>
+            <small>Pelaksanaan sosialisasi dan pelatihan penggunaan 
+                Sistem Manajemen Konflik Kepentingan ASN kepada seluruh 
+                aparatur sipil negara di lingkungan BRIN.</small>
         </div>
     </div>
 
     <div class="col-md-4">
         <div class="news-card">
             <div class="news-thumb"></div>
-            <h6>Sosialisasi SIMAKK ASN</h6>
-            <small>Pengenalan sistem manajemen konflik kepentingan ASN.</small>
+            <h6>Peraturan dan Panduan Pelaporan Konflik Kepentingan</h6>
+            <div class="tanggal"><i class="bi bi-calendar-event"></i> 02 April 2026</div>
+            <small>Update terbaru mengenai peraturan dan panduan lengkap untuk 
+                pelaporan konflik kepentingan bagi semua pegawai di lingkungan BRIN.</small>
         </div>
     </div>
 
     <div class="col-md-4">
         <div class="news-card">
             <div class="news-thumb"></div>
-            <h6>Integritas ASN</h6>
-            <small>Langkah strategis menjaga integritas aparatur sipil negara.</small>
+            <h6>Pentingnya Integritas dan Transparansi ASN</h6>
+            <div class="tanggal"><i class="bi bi-calendar-event"></i> 25 Maret 2026</div>
+            <small>Edukasi mengenai pentingnya menjaga integritas, transparansi, 
+                dan akuntabilitas dalam menjalankan tugas sebagai Aparatur Sipil Negara.</small>
         </div>
     </div>
 </div>

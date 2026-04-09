@@ -77,7 +77,6 @@
             transition: transform 0.2s ease;
         }
 
-        /* ===== Card Total Pelaporan ===== */
         .card-box {
             background-color: #ffffff;
             border-radius: 12px;
@@ -108,13 +107,46 @@
             border-radius: 12px;
             padding: 15px;
             height: 100%;
-            border-top: 4px solid var(--brin-red);
+            border-left: 4px solid var(--brin-red);
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .news-card:hover {
             transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .news-thumb {
+            background-color: #f1f1f1;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .news-card h6 {
+            color: var(--brin-maroon);
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        .news-card .tanggal {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        .news-card small {
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            flex-grow: 1;
         }
 
         .news-thumb {
