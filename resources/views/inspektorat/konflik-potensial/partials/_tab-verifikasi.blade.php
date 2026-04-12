@@ -138,7 +138,7 @@
                         class="btn-verify btn-reject"
                         onclick="handleVerification('Ditolak')"
                         {{ $laporan->status_potensial == 'Ditolak Inspektorat' ? 'disabled' : '' }}>
-                    <i class="bi bi-x-circle-fill"></i>
+                    <i></i>
                     <span>Tolak Laporan</span>
                 </button>
             </div>
@@ -169,7 +169,7 @@
                           rows="5" placeholder="Tulis komentar Anda...">{{ $laporan->komentar_inspektorat ?? '' }}</textarea>
                 <div class="text-end mt-3">
                     <button type="button" class="btn-save-modern" onclick="handleKomentarSubmit()">
-                        <i class="bi bi-send"></i> Kirim Komentar
+                        <i></i> Kirim Komentar
                     </button>
                 </div>
             </div>
@@ -193,7 +193,7 @@
                           rows="5" placeholder="Tulis rekomendasi tindak lanjut...">{{ $laporan->rekomendasi_inspektorat ?? '' }}</textarea>
                 <div class="text-end mt-3">
                     <button type="button" class="btn-save-modern" onclick="handleRekomendasiSubmit()">
-                        <i class="bi bi-send"></i> Kirim Rekomendasi
+                        <i></i> Kirim Rekomendasi
                     </button>
                 </div>
             </div>

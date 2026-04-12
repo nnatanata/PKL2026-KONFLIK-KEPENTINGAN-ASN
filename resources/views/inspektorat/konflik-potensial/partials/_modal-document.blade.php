@@ -19,11 +19,11 @@
         </div>
         <div class="doc-modal-footer">
             <button class="btn-modal-action btn-modal-close" onclick="closeDocumentViewer()">
-                <i class="bi bi-x-circle"></i>
+                <i></i>
                 Tutup
             </button>
             <a id="downloadFromModal" href="#" class="btn-modal-action btn-modal-download">
-                <i class="bi bi-download"></i>
+                <i></i>
                 Download
             </a>
         </div>

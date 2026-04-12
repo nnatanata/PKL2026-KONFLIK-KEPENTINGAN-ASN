@@ -69,4 +69,27 @@ class DashboardController extends Controller
             'potensial' => $dataPotensial,
         ]);
     }
+
+    /**
+     * Ambil jumlah laporan berstatus Diproses untuk badge sidebar.
+     * Dipanggil via route AJAX dari layout.
+     */
+    public static function getBadgeCounts()
+    {
+        $aktual = DB::table('laporan_aktual')
+            ->whereNull('deleted_at')
+            ->where('status_aktual', 'Diproses')
+            ->count();
+
+        $potensial = DB::table('laporan_potensial')
+            ->whereNull('deleted_at')
+            ->where('status_potensial', 'Diproses')
+            ->count();
+
+        return [
+            'aktual'    => $aktual,
+            'potensial' => $potensial,
+            'total'     => $aktual + $potensial,
+        ];
+    }
 }

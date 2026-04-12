@@ -88,11 +88,6 @@
         .sidebar > a[data-bs-toggle="collapse"].active {
             background: #7a0c10 !important;
         }
-        
-        .sidebar .collapse:has(a.active) ~ a[data-bs-toggle="collapse"],
-        .sidebar a[data-bs-toggle="collapse"]:has(~ .collapse a.active) {
-            background: transparent !important;
-        }
 
         .sidebar-bottom {
             margin-top: auto;
@@ -115,6 +110,41 @@
 
         .sidebar.mini .collapse a {
             padding-left: 22px;
+        }
+
+        /* Badge */
+        .badge-new {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            background: #ffc107;
+            color: #000;
+            border-radius: 9px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar .collapse a .badge-new {
+            background: #ffc107;
+            color: #000;
+            font-size: 0.6rem;
+        }
+
+        .sidebar.mini .badge-new {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            min-width: 14px;
+            height: 14px;
+            padding: 0 3px;
+            font-size: 0.55rem;
+            margin-left: 0;
         }
 
         /*navbar*/
@@ -173,11 +203,11 @@
         .topbar .dropdown > a:hover i {
             opacity: 0.8;
         }
-        
+
         .topbar .bi-caret-down-fill {
             transition: transform 0.3s ease;
         }
-        
+
         .topbar .dropdown.show .bi-caret-down-fill {
             transform: rotate(180deg);
         }
@@ -232,34 +262,64 @@
 </head>
 <body>
 
+@php
+    $badgeAktual    = \Illuminate\Support\Facades\DB::table('laporan_aktual')
+                        ->whereNull('deleted_at')
+                        ->where('status_aktual', 'Diproses')
+                        ->count();
+    $badgePotensial = \Illuminate\Support\Facades\DB::table('laporan_potensial')
+                        ->whereNull('deleted_at')
+                        ->where('status_potensial', 'Diproses')
+                        ->count();
+    $badgeTotal     = $badgeAktual + $badgePotensial;
+
+    // Tentukan apakah halaman saat ini ada di bawah konflik
+    $isKonflikPage = request()->routeIs('verifikator.konflik-aktual.*')
+                  || request()->routeIs('verifikator.konflik-potensial.*');
+@endphp
+
 {{--sidebar--}}
 <div id="sidebar" class="sidebar">
-    <div class="px-4 mb-4 text-white fw-bold fs-5 d-flex align-items: center gap-2">
+    <div class="px-4 mb-4 text-white fw-bold fs-5 d-flex align-items-center gap-2">
         <i class="bi bi-list fs-4" onclick="toggleSidebar()" style="cursor:pointer;"></i>
         <span class="brand-text">SIMAKK ASN</span>
     </div>
 
-    <a href="{{ route('verifikator.dashboard') }}" class="{{ request()->routeIs('verifikator.dashboard') ? 'active' : '' }}">
+    <a href="{{ route('verifikator.dashboard') }}"
+       class="{{ request()->routeIs('verifikator.dashboard') ? 'active' : '' }}">
         <i class="bi bi-house-door"></i>
         <span class="menu-text">Dashboard</span>
     </a>
 
-    <a data-bs-toggle="collapse" href="#menuKonflik" 
+    {{-- Toggle Data Konflik --}}
+    <a data-bs-toggle="collapse"
+       href="#menuKonflik"
+       id="menuKonflikToggle"
        onclick="handleMenuKonflikClick(event)">
         <i class="bi bi-folder"></i>
         <span class="menu-text">Data Konflik</span>
+        @if($badgeTotal > 0)
+            <span class="badge-new">{{ $badgeTotal }}</span>
+        @endif
     </a>
 
-    <div class="collapse {{ request()->is('konflik-*') ? 'show' : '' }}" id="menuKonflik">
-        <a href="{{ route('verifikator.konflik-aktual.index') }}" 
+    {{-- Sub-menu: selalu 'show' kalau sedang di halaman konflik --}}
+    <div class="collapse {{ $isKonflikPage ? 'show' : '' }}" id="menuKonflik">
+        <a href="{{ route('verifikator.konflik-aktual.index') }}"
            class="{{ request()->routeIs('verifikator.konflik-aktual.*') ? 'active' : '' }}">
-            <i class="bi bi-dot"></i> 
+            <i class="bi bi-dot"></i>
             <span class="menu-text">Konflik Aktual</span>
+            @if($badgeAktual > 0)
+                <span class="badge-new">{{ $badgeAktual }}</span>
+            @endif
         </a>
-        <a href="{{ route('verifikator.konflik-potensial.index') }}" 
+        <a href="{{ route('verifikator.konflik-potensial.index') }}"
            class="{{ request()->routeIs('verifikator.konflik-potensial.*') ? 'active' : '' }}">
-            <i class="bi bi-dot"></i> 
+            <i class="bi bi-dot"></i>
             <span class="menu-text">Konflik Potensial</span>
+            @if($badgePotensial > 0)
+                <span class="badge-new">{{ $badgePotensial }}</span>
+            @endif
         </a>
     </div>
 
@@ -282,8 +342,8 @@
 
     @if(!isset($hideProfileIcon) || !$hideProfileIcon)
     <div class="dropdown">
-        <a href="#" class="text-white text-decoration-none d-flex align-items-center gap-2" 
-           id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false" 
+        <a href="#" class="text-white text-decoration-none d-flex align-items-center gap-2"
+           id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false"
            style="cursor: pointer;">
             <i class="bi bi-person-circle fs-4"></i>
             <i class="bi bi-caret-down-fill" style="font-size: 0.85rem;"></i>
@@ -324,9 +384,9 @@
     }
 
     function applySidebarState() {
-        const state = getSidebarState();
+        const state   = getSidebarState();
         const sidebar = document.getElementById('sidebar');
-        const topbar = document.getElementById('topbar');
+        const topbar  = document.getElementById('topbar');
         const content = document.getElementById('content');
 
         if (state === 'mini') {
@@ -342,111 +402,66 @@
 
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
-        const topbar = document.getElementById('topbar');
+        const topbar  = document.getElementById('topbar');
         const content = document.getElementById('content');
-        
+
         sidebar.classList.toggle('mini');
-        if (topbar) {
-            topbar.classList.toggle('full');
-        }
+        if (topbar) topbar.classList.toggle('full');
         content.classList.toggle('full');
 
-        const newState = sidebar.classList.contains('mini') ? 'mini' : 'expanded';
-        setSidebarState(newState);
+        setSidebarState(sidebar.classList.contains('mini') ? 'mini' : 'expanded');
     }
 
     function handleMenuKonflikClick(event) {
-        const sidebar = document.getElementById('sidebar');
-        const menuKonflik = event.currentTarget;
-        
+        const sidebar    = document.getElementById('sidebar');
+        const collapseEl = document.getElementById('menuKonflik');
+
+        // Sidebar mini → buka sidebar dulu, lalu expand collapse
         if (sidebar.classList.contains('mini')) {
             event.preventDefault();
             event.stopPropagation();
-            
-            menuKonflik.classList.remove('active');
-            
+
             sidebar.classList.remove('mini');
             const topbar = document.getElementById('topbar');
             if (topbar) topbar.classList.remove('full');
             document.getElementById('content').classList.remove('full');
             setSidebarState('expanded');
-            
-            setTimeout(() => {
-                const collapseElement = document.getElementById('menuKonflik');
-                if (collapseElement && !collapseElement.classList.contains('show')) {
-                    const collapse = new bootstrap.Collapse(collapseElement, {
-                        toggle: true
-                    });
-                }
-                menuKonflik.classList.remove('active');
-            }, 300);
-        } else {
-            setTimeout(() => {
-                const collapseElement = document.getElementById('menuKonflik');
-                const hasActiveSubmenu = collapseElement.querySelector('a.active');
-                
-                if (!hasActiveSubmenu) {
-                    if (collapseElement.classList.contains('show')) {
-                        menuKonflik.classList.add('active');
-                    } else {
-                        menuKonflik.classList.remove('active');
-                    }
-                } else {
 
-                    menuKonflik.classList.remove('active');
+            setTimeout(() => {
+                if (!collapseEl.classList.contains('show')) {
+                    new bootstrap.Collapse(collapseEl, { toggle: true });
                 }
-            }, 50);
+            }, 300);
         }
+        // Sidebar sudah expanded → biarkan Bootstrap toggle normal
     }
 
     function initMenuKonflikHighlight() {
-        const menuKonflikLink = document.querySelector('[data-bs-toggle="collapse"][href="#menuKonflik"]');
-        const collapseElement = document.getElementById('menuKonflik');
-        
-        if (!menuKonflikLink || !collapseElement) return;
-        
-        const hasActiveSubmenu = collapseElement.querySelector('a.active');
-        
-        console.log('Init Menu Konflik:', {
-            hasActiveSubmenu: !!hasActiveSubmenu,
-            collapseShown: collapseElement.classList.contains('show')
-        });
-        
-        menuKonflikLink.classList.remove('active');
-        
-        if (collapseElement.classList.contains('show') && !hasActiveSubmenu) {
-            menuKonflikLink.classList.add('active');
-            console.log('Added active class to Data Konflik');
-        } else {
-            console.log('No active class for Data Konflik');
-        }
-        
-        collapseElement.addEventListener('show.bs.collapse', function() {
-            const hasActiveSubmenu = this.querySelector('a.active');
-            if (!hasActiveSubmenu) {
-                menuKonflikLink.classList.add('active');
-                console.log('Collapse shown - added active');
+        const toggleLink = document.getElementById('menuKonflikToggle');
+        const collapseEl = document.getElementById('menuKonflik');
+        if (!toggleLink || !collapseEl) return;
+
+        function syncActive() {
+            const hasActiveSub = collapseEl.querySelector('a.active');
+            // Toggle link aktif hanya jika collapse terbuka tapi tidak ada sub yang aktif
+            if (collapseEl.classList.contains('show') && !hasActiveSub) {
+                toggleLink.classList.add('active');
             } else {
-                menuKonflikLink.classList.remove('active');
-                console.log('Collapse shown - but submenu active, no highlight');
+                toggleLink.classList.remove('active');
             }
+        }
+
+        collapseEl.addEventListener('shown.bs.collapse', syncActive);
+        collapseEl.addEventListener('hidden.bs.collapse', syncActive);
+
+        collapseEl.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => toggleLink.classList.remove('active'));
         });
-        
-        collapseElement.addEventListener('hide.bs.collapse', function() {
-            menuKonflikLink.classList.remove('active');
-            console.log('Collapse hidden - removed active');
-        });
-        
-        const submenuLinks = collapseElement.querySelectorAll('a');
-        submenuLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                menuKonflikLink.classList.remove('active');
-                console.log('Submenu clicked - removed active from Data Konflik');
-            });
-        });
+
+        syncActive();
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         applySidebarState();
         initMenuKonflikHighlight();
     });

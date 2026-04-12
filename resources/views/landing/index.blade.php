@@ -6,9 +6,8 @@
 
 <style>
     .jumbotron-section {
-        background: linear-gradient(135deg, var(--brin-maroon) 0%, var(--brin-red) 100%);
         color: white;
-        padding: 80px 0;
+        padding: 120px 0 80px 0; /* padding-top ditambah dari 80px ke 120px */
         margin: -100px 0 60px 0;
         position: relative;
         overflow: hidden;
@@ -217,10 +216,11 @@
     }
 
     .info-section {
-        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        background: #ffffff;
         border-radius: 12px;
         padding: 40px;
         margin: 60px 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     }
 
     .info-stat {
@@ -241,39 +241,6 @@
         font-weight: 500;
     }
 
-    /* footer {
-        background-color: var(--brin-maroon);
-        color: white;
-        padding: 50px 0 20px;
-        margin-top: 80px;
-    }
-
-    footer h6 {
-        font-weight: 600;
-        margin-bottom: 20px;
-        color: #ffffff;
-    }
-
-    footer ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    footer ul li {
-        margin-bottom: 10px;
-    }
-
-    footer ul li a {
-        color: #ddd;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-
-    footer ul li a:hover {
-        color: #ffffff;
-        padding-left: 5px;
-    } */
-
     .social-links a {
         display: inline-block;
         width: 40px;
@@ -291,14 +258,12 @@
         background: var(--brin-red);
     }
 
-    /* .footer-bottom {
-        border-top: 1px solid rgba(255,255,255,0.1);
-        padding-top: 20px;
-        margin-top: 30px;
-        text-align: center;
-        color: #aaa;
-        font-size: 0.9rem;
-    } */
+    /* Wrapper konten utama agar tidak terlalu pinggir */
+    .landing-wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
 
     @media (max-width: 768px) {
         .jumbotron-content h1 {
@@ -315,198 +280,166 @@
     }
 </style>
 
-<div class="jumbotron-section">
+{{-- JUMBOTRON --}}
+<div class="jumbotron-section"
+     style="background: linear-gradient(135deg, rgba(90, 0, 0, 0.82) 0%, rgba(180, 30, 30, 0.75) 100%), url('{{ asset('images/brin-building.png') }}') center center / cover no-repeat;">
     <div class="container">
         <div class="jumbotron-content">
-            <h1><i></i> SIMAKK ASN</h1>
+            <h1>SIMAKK ASN</h1>
             <p style="margin-bottom: 15px;">Sistem Manajemen Konflik Kepentingan Aparatur Sipil Negara</p>
             <p style="font-size: 1rem; opacity: 0.9; margin-bottom: 30px;">
                 Platform resmi untuk pelaporan, pencatatan, dan pemantauan konflik kepentingan ASN BRIN guna mendukung tata kelola pemerintahan yang transparan dan berintegritas.
             </p>
             <a href="{{ route('login') }}" class="btn-login">
-                <i class="bi bi-box-arrow-in-right"></i> Masuk ke Sistem
+                Masuk ke Sistem
             </a>
         </div>
     </div>
 </div>
 
-<section class="mb-5" id="berita">
-    <div class="row align-items-center mb-4">
-        <div class="col-md-8">
-            <h2 class="section-title">Berita Terbaru</h2>
-        </div>
-        <div class="col-md-4 text-md-end">
-            <a href="#" class="lihat-semua"><i></i> Lihat Semua ›</a>
-        </div>
-    </div>
+{{-- Semua konten di bawah jumbotron dibungkus landing-wrap --}}
+<div class="landing-wrap">
 
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="berita-card">
-                <div class="berita-thumb"></div>
-                <h6>Sosialisasi Sistem SIMAKK ASN Tahun 2026</h6>
-                <div class="tanggal"><i class="bi bi-calendar-event"></i> 08 April 2026</div>
-                <small>
-                    Pelaksanaan sosialisasi dan pelatihan penggunaan Sistem Manajemen Konflik Kepentingan ASN kepada seluruh aparatur sipil negara di lingkungan BRIN.
-                </small>
-                <a href="#">Lihat Lebih Banyak →</a>
+    <section class="mb-5" id="berita">
+        <div class="row align-items-center mb-4">
+            <div class="col-md-8">
+                <h2 class="section-title">Berita Terbaru</h2>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="#" class="lihat-semua">Lihat Semua ›</a>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="berita-card">
-                <div class="berita-thumb"></div>
-                <h6>Peraturan dan Panduan Pelaporan Konflik Kepentingan</h6>
-                <div class="tanggal"><i class="bi bi-calendar-event"></i> 02 April 2026</div>
-                <small>
-                    Update terbaru mengenai peraturan dan panduan lengkap untuk pelaporan konflik kepentingan bagi semua pegawai di lingkungan BRIN.
-                </small>
-                <a href="#">Lihat Lebih Banyak →</a>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="berita-card">
-                <div class="berita-thumb"></div>
-                <h6>Pentingnya Integritas dan Transparansi ASN</h6>
-                <div class="tanggal"><i class="bi bi-calendar-event"></i> 25 Maret 2026</div>
-                <small>
-                    Edukasi dan awareness mengenai pentingnya menjaga integritas, transparansi, dan akuntabilitas dalam menjalankan tugas sebagai Aparatur Sipil Negara.
-                </small>
-                <a href="#">Lihat Lebih Banyak →</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="mb-5" id="tentang" style="margin-top: 80px;">
-    <h2 class="section-title">Tentang SIMAKK ASN</h2>
-
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="tentang-card">
-                <i class="bi bi-gear"></i>
-                <h5>Tujuan Sistem</h5>
-                <p>
-                    Mendukung pencegahan dan penanganan konflik kepentingan di lingkungan ASN melalui mekanisme pelaporan terstruktur dan terintegrasi.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="tentang-card">
-                <i class="bi bi-file-earmark"></i>
-                <h5>Jenis Pelaporan</h5>
-                <p>
-                    Laporan Potensial untuk mencegah terjadinya konflik dan Laporan Aktual untuk menindak lanjuti konflik yang sudah terjadi.
-                </p>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="tentang-card">
-                <i class="bi bi-shield-check"></i>
-                <h5>Pengawasan Terintegrasi</h5>
-                <p>
-                    Mendukung proses verifikasi oleh verifikator dan inspektorat secara terpadu untuk memastikan transparansi dan akuntabilitas.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Informasi Sistem Section -->
-<section class="info-section" id="informasi">
-    <h2 class="section-title" style="margin-bottom: 40px;">Informasi Sistem</h2>
-    
-    <div class="row text-center">
-        <div class="col-md-3 col-sm-6">
-            <div class="info-stat">
-                <div class="info-stat-number" style="color: #ffc107;">
-                    <i class="bi bi-file-text"></i>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="berita-card">
+                    <img src="{{ asset('images/dummyberita1.png') }}"
+                         alt="Sosialisasi SIMAKK ASN"
+                         class="berita-thumb"
+                         style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h6>Sosialisasi Sistem SIMAKK ASN Tahun 2026</h6>
+                    <div class="tanggal"><i class="bi bi-calendar-event"></i> 08 April 2026</div>
+                    <small>
+                        Pelaksanaan sosialisasi dan pelatihan penggunaan Sistem Manajemen Konflik Kepentingan ASN kepada seluruh aparatur sipil negara di lingkungan BRIN.
+                    </small>
+                    <a href="#">Lihat Lebih Banyak</a>
                 </div>
-                <div class="info-stat-label">Laporan Aktual & Potensial</div>
-                <p style="color: #999; margin-top: 10px;">Pelaporan terpadu untuk pencegahan dan penanganan</p>
             </div>
-        </div>
 
-        <div class="col-md-3 col-sm-6">
-            <div class="info-stat">
-                <div class="info-stat-number" style="color: #198754;">
-                    <i class="bi bi-clock-history"></i>
+            <div class="col-md-4">
+                <div class="berita-card">
+                    <img src="{{ asset('images/dummyberita2.png') }}"
+                         alt="Panduan Pelaporan Konflik Kepentingan"
+                         class="berita-thumb"
+                         style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h6>Peraturan dan Panduan Pelaporan Konflik Kepentingan</h6>
+                    <div class="tanggal"><i class="bi bi-calendar-event"></i> 02 April 2026</div>
+                    <small>
+                        Update terbaru mengenai peraturan dan panduan lengkap untuk pelaporan konflik kepentingan bagi semua pegawai di lingkungan BRIN.
+                    </small>
+                    <a href="#">Lihat Lebih Banyak</a>
                 </div>
-                <div class="info-stat-label">Proses Verifikasi</div>
-                <p style="color: #999; margin-top: 10px;">Pemeriksaan dan validasi laporan secara sistematis</p>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-sm-6">
-            <div class="info-stat">
-                <div class="info-stat-number" style="color: #0d6efd;">
-                    <i class="bi bi-person-check"></i>
-                </div>
-                <div class="info-stat-label">Manajemen Dokumen</div>
-                <p style="color: #999; margin-top: 10px;">Pengelolaan dokumen pendukung laporan dengan aman</p>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-sm-6">
-            <div class="info-stat">
-                <div class="info-stat-number" style="color: #dc3545;">
-                    <i class="bi bi-graph-up"></i>
-                </div>
-                <div class="info-stat-label">Monitoring & Laporan</div>
-                <p style="color: #999; margin-top: 10px;">Pantau status dan kelola laporan secara real-time</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Footer
-<footer>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-3">
-                <h6>
-                    <i class="bi bi-shield-check"></i> SIMAKK ASN
-                </h6>
-                <p style="font-size: 0.9rem; color: #ddd;">
-                    Sistem Manajemen Konflik Kepentingan Aparatur Sipil Negara
-                </p>
             </div>
 
-            <div class="col-md-3">
-                <h6>Tentang Kami</h6>
-                <ul>
-                    <li><a href="#"><i class="bi bi-chevron-right"></i> Tentang SIMAKK ASN</a></li>
-                    <li><a href="#"><i class="bi bi-chevron-right"></i> Visi & Misi</a></li>
-                    <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
-                </ul>
-            </div>
-
-            <div class="col-md-3">
-                <h6>Hubungi Kami</h6>
-                <ul>
-                    <li><a href="mailto:simakk@brin.go.id"><i class="bi bi-envelope"></i> simakk@brin.go.id</a></li>
-                    <li><a href="https://wa.me/62851234567890" target="_blank"><i class="bi bi-whatsapp"></i> WhatsApp</a></li>
-                    <li><a href="#"><i class="bi bi-telephone"></i> +62 (0)21 XXXX XXXX</a></li>
-                </ul>
-            </div>
-
-            <div class="col-md-3">
-                <h6>Ikuti Kami</h6>
-                <div class="social-links">
-                    <a href="https://facebook.com/brin.indonesia" target="_blank" title="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://twitter.com/brin_indonesia" target="_blank" title="Twitter"><i class="bi bi-twitter"></i></a>
-                    <a href="https://instagram.com/brin_indonesia" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <div class="col-md-4">
+                <div class="berita-card">
+                    <img src="{{ asset('images/dummyberita3.png') }}"
+                         alt="Integritas dan Transparansi ASN"
+                         class="berita-thumb"
+                         style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h6>Pentingnya Integritas dan Transparansi ASN</h6>
+                    <div class="tanggal"><i class="bi bi-calendar-event"></i> 25 Maret 2026</div>
+                    <small>
+                        Edukasi dan awareness mengenai pentingnya menjaga integritas, transparansi, dan akuntabilitas dalam menjalankan tugas sebagai Aparatur Sipil Negara.
+                    </small>
+                    <a href="#">Lihat Lebih Banyak</a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 SIMAKK ASN - Sistem Manajemen Konflik Kepentingan Aparatur Sipil Negara. All rights reserved.</p>
+    <section class="mb-5" id="tentang" style="margin-top: 80px;">
+        <h2 class="section-title">Tentang SIMAKK ASN</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="tentang-card">
+                    <i class="bi bi-gear"></i>
+                    <h5>Tujuan Sistem</h5>
+                    <p>
+                        Mendukung pencegahan dan penanganan konflik kepentingan di lingkungan ASN melalui mekanisme pelaporan terstruktur dan terintegrasi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tentang-card">
+                    <i class="bi bi-file-earmark"></i>
+                    <h5>Jenis Pelaporan</h5>
+                    <p>
+                        Laporan Potensial untuk mencegah terjadinya konflik dan Laporan Aktual untuk menindak lanjuti konflik yang sudah terjadi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tentang-card">
+                    <i class="bi bi-shield-check"></i>
+                    <h5>Pengawasan Terintegrasi</h5>
+                    <p>
+                        Mendukung proses verifikasi oleh verifikator dan inspektorat secara terpadu untuk memastikan transparansi dan akuntabilitas.
+                    </p>
+                </div>
+            </div>
         </div>
-    </div>
-</footer> -->
+    </section>
+
+    <section class="info-section" id="informasi">
+        <h2 class="section-title" style="margin-bottom: 40px;">Informasi Sistem</h2>
+
+        <div class="row text-center">
+            <div class="col-md-3 col-sm-6">
+                <div class="info-stat">
+                    <div class="info-stat-number" style="color: #ffc107;">
+                        <i class="bi bi-file-text"></i>
+                    </div>
+                    <div class="info-stat-label">Laporan Aktual & Potensial</div>
+                    <p style="color: #999; margin-top: 10px;">Pelaporan terpadu untuk pencegahan dan penanganan</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-stat">
+                    <div class="info-stat-number" style="color: #198754;">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="info-stat-label">Proses Verifikasi</div>
+                    <p style="color: #999; margin-top: 10px;">Pemeriksaan dan validasi laporan secara sistematis</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-stat">
+                    <div class="info-stat-number" style="color: #0d6efd;">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div class="info-stat-label">Manajemen Dokumen</div>
+                    <p style="color: #999; margin-top: 10px;">Pengelolaan dokumen pendukung laporan dengan aman</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="info-stat">
+                    <div class="info-stat-number" style="color: #dc3545;">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <div class="info-stat-label">Monitoring & Laporan</div>
+                    <p style="color: #999; margin-top: 10px;">Pantau status dan kelola laporan secara real-time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
 
 @endsection

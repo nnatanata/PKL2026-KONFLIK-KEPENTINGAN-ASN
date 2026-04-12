@@ -14,7 +14,7 @@
         }
 
         body {
-            background-color: #ffffff;
+            background-color: #f4f6f8; /* ← diubah dari #ffffff ke abu-abu */
         }
 
         .navbar {
@@ -53,7 +53,7 @@
         }
 
         main {
-            padding-top: 100px; 
+            padding-top: 80px;
         }
 
         h5.fw-bold {
@@ -149,14 +149,6 @@
             flex-grow: 1;
         }
 
-        .news-thumb {
-            background-color: #f1f1f1;
-            height: 120px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-
         .status-card:hover {
             transform: translateY(-4px);
         }
@@ -187,7 +179,8 @@
     @include('partials.navbar-landing')
 @endif
 
-<main class="container">
+{{-- main tanpa container agar halaman bisa full width --}}
+<main>
     @yield('content')
 </main>
 
