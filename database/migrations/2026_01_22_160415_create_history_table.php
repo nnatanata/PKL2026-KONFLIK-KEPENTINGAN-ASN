@@ -6,15 +6,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('history', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('verifikasi_id')->constrained('verifikasi');
+
+            $table->string('event')->nullable();
+            $table->string('keterangan')->nullable();
 
             $table->timestamps();
             $table->softDeletes();
@@ -23,12 +23,8 @@ return new class extends Migration
             $table->string('updated_by')->nullable();
             $table->string('deleted_by')->nullable();
         });
-
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('history');

@@ -1,11 +1,13 @@
 @extends('layouts.user')
 
 @section('content')
-<div class="form-section">
+<div style="max-width: 860px; margin: 0 auto; padding: 32px 16px;">
 
 <h5 class="fw-bold text-maroon mb-4">
     Formulir Pelaporan Konflik Potensial
 </h5>
+
+<div class="form-section">
 
 @if ($errors->any())
 <div class="alert alert-danger">
@@ -82,7 +84,7 @@
 
 <hr>
 
- <div class="mb-3">
+<div class="mb-3">
     <label>Judul Laporan *</label>
     <input type="text" name="judul_potensial" class="form-control" required>
 </div>
@@ -142,15 +144,16 @@
 </div>
 
 <div class="text-muted mb-4">
-    Dokumen pendukung dapat berupa <strong>PDF, DOCX, JPG, atau PNG</strong><br>
+    Dokumen pendukung dapat berupa <strong>PDF, DOCX, JPG, atau PNG</strong>
 </div>
-
 
 <button class="btn btn-danger px-4">
     Kirim
 </button>
 
 </form>
+</div>
+
 </div>
 @endsection
 

@@ -11,14 +11,14 @@ return new class extends Migration
         Schema::create('verifikasi', function (Blueprint $table) {
             $table->id();
             $table->string('level');
-            $table->string('status');
-            $table->date('tanggal')->nullable();
+            $table->string('status')->nullable();
+            $table->dateTime('tanggal')->nullable();
             $table->text('komentar')->nullable();
             $table->text('rekomendasi')->nullable();
 
-            //kolom untuk inspektorat
+            // kolom untuk inspektorat
             $table->string('status_inspektorat')->nullable();
-            $table->date('tanggal_inspektorat')->nullable();
+            $table->dateTime('tanggal_inspektorat')->nullable();
             $table->text('komentar_inspektorat')->nullable();
             $table->text('rekomendasi_inspektorat')->nullable();
 

@@ -179,18 +179,19 @@ function closeDocumentViewer() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const success = urlParams.get('success');
-    const type = urlParams.get('type');
-    
-    if (success) {
+    // baca dari session flash via blade, bukan URL query param
+    @if(session('success'))
         switchTab('verifikasi');
-        
-        showSuccessAlert(decodeURIComponent(success), type || 'approved');
-        
-        const newUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, newUrl);
-    }
+        showSuccessAlert(
+            "{{ session('success') }}",
+            "{{ session('type', 'approved') }}"
+        );
+    @endif
+
+    @if(session('error'))
+        switchTab('verifikasi');
+        alert("{{ session('error') }}");
+    @endif
 });
 
 document.getElementById('confirmModal').addEventListener('click', (e) => {
