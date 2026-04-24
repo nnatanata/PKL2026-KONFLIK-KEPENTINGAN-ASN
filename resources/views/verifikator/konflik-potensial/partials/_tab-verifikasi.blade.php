@@ -77,7 +77,7 @@
                         class="btn-save-modern"
                         onclick="handleKomentarSubmit()"
                         {{ $isLockedByInspektorat ? 'disabled' : '' }}>
-                    <i class="bi bi-send"></i> Kirim Komentar
+                    <i></i> Kirim Komentar
                 </button>
             </div>
         </form>

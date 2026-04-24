@@ -114,7 +114,7 @@
 
 <div class="timeline-wrapper">
     <div class="timeline-heading">
-        <i class="bi bi-activity"></i>
+        <i></i>
         Timeline Status Laporan
     </div>
 
@@ -230,7 +230,7 @@
             </div>
             @if($showKomentar && !empty($laporan->komentar_verifikasi))
             <div class="tl-card-note note-blue">
-                <i class="bi bi-chat-left-quote me-1"></i>
+                <i></i>
                 <strong>Komentar:</strong> {{ $laporan->komentar_verifikasi }}
             </div>
             @endif
@@ -261,36 +261,18 @@
             </div>
             @if($showKomentar && !empty($laporan->komentar_inspektorat))
             <div class="tl-card-note note-blue">
-                <i class="bi bi-chat-left-quote me-1"></i>
+                <i></i>
                 <strong>Komentar:</strong> {{ $laporan->komentar_inspektorat }}
             </div>
             @endif
             @if(!empty($laporan->rekomendasi_inspektorat))
             <div class="tl-card-note note-green">
-                <i class="bi bi-lightbulb me-1"></i>
+                <i></i>
                 <strong>Rekomendasi:</strong> {{ $laporan->rekomendasi_inspektorat }}
             </div>
             @endif
         </div>
 
     </div>
-
-    {{-- RIWAYAT AKTIVITAS — hanya tampil jika $showHistory true (verifikator & inspektorat) --}}
-    @if($showHistory && !empty($timeline) && count($timeline) > 0)
-    <div class="tl-history">
-        <div class="tl-history-title">
-            <i class="bi bi-clock-history text-danger"></i>
-            Riwayat Aktivitas
-        </div>
-        <div class="tl-history-list">
-            @foreach($timeline as $h)
-            <div class="tl-history-item">
-                <div class="tl-history-event">{{ $h->event }}</div>
-                <div class="tl-history-time">{{ \Carbon\Carbon::parse($h->created_at)->format('d M Y, H:i') }} WIB</div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
 
 </div>

@@ -131,7 +131,7 @@
                         class="btn-verify btn-approve"
                         onclick="handleVerification('Disetujui')"
                         {{ $laporan->status_potensial == 'Disetujui Inspektorat' ? 'disabled' : '' }}>
-                    <i class="bi bi-check-circle-fill"></i>
+                    <i></i>
                     <span>Setujui Laporan</span>
                 </button>
                 <button type="button"

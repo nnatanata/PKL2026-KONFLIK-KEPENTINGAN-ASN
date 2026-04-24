@@ -90,7 +90,7 @@
                         <div class="status-badge-container">
                             @if($item->status_inspektorat == 'Disetujui Inspektorat')
                                 <span class="badge-status status-disetujui-inspektorat">
-                                    <i class="bi bi-check-circle-fill me-1"></i>Disetujui Inspektorat
+                                    <i></i>Disetujui Inspektorat
                                 </span>
                             @elseif($item->status_inspektorat == 'Ditolak Inspektorat')
                                 <span class="badge-status status-ditolak-inspektorat">
